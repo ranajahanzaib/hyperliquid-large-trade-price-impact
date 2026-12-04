@@ -58,10 +58,12 @@ representative at an online or offline event.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-[INSERT CONTACT METHOD].
-All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior in GitHub
+issues, pull requests, discussions, or comments can be reported with GitHub's
+in-product **Report content** option. Depending on the available options, the
+report can be sent to repository administrators or GitHub Support. See
+[GitHub's reporting guide](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
+Reports will be reviewed as capacity allows.
 
 All community leaders are obligated to respect the privacy and security of the
 reporter of any incident.

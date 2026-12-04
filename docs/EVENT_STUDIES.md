@@ -1,0 +1,5 @@
+# Event studies
+
+`impact analyze` currently runs a bounded, local descriptive study over selected fill and one-minute candle Parquet files. It uses the `crossed = true` ordinary-fill record, deduplicates by venue/market/trade ID, excludes identified liquidations/TWAP/exceptional directions, keeps quote-denominated notional explicit, selects the last completed pre-event candle as baseline, and samples the last completed candle close at or before each target with a 90-second staleness cap. It computes raw return, aggressor-direction-adjusted return, and execution displacement; missing baselines/outcomes stay null. Event count and DuckDB memory are bounded, and `all` / `isolated` overlap modes are available.
+
+This implementation has only been checked against synthetic Parquet fixtures; there is no local fill partition yet, so it has not produced an empirical result. It does not yet implement short-horizon transaction-price paths, baseline alternatives, market adjustment, inferential confidence intervals, clusters/bursts, regime controls, placebo checks, or matched controls. The UI does not yet consume the generated event-study artifacts.
