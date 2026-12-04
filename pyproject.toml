@@ -1,0 +1,43 @@
+[project]
+name = "impact-observatory"
+version = "0.1.0"
+description = "Selective Hyperliquid market data discovery and event-study research"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+urls = { Repository = "https://github.com/ranajahanzaib/hyperliquid-large-trade-price-impact" }
+dependencies = [
+  "duckdb>=1.4",
+  "huggingface-hub>=1.0",
+  "numpy>=2.0",
+  "polars>=1.30",
+  "pyarrow>=20.0",
+  "scipy>=1.15",
+  "statsmodels>=0.14",
+  "typer>=0.16",
+]
+
+[project.scripts]
+impact = "impact_observatory.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+include = ["impact_observatory*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["research/tests"]
