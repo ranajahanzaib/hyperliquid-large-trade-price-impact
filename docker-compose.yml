@@ -1,0 +1,46 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/api.Dockerfile
+    environment:
+      IMPACT_PROJECT_ROOT: /app
+      IMPACT_API_HOST: 0.0.0.0
+      IMPACT_API_PORT: ${IMPACT_API_PORT:-8787}
+      RUST_LOG: ${RUST_LOG:-impact_api=info,tower_http=info}
+    ports:
+      - "127.0.0.1:${IMPACT_API_PORT:-8787}:8787"
+    volumes:
+      - ./data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8787/api/v1/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/web.Dockerfile
+    environment:
+      IMPACT_API_URL: http://api:8787
+      PORT: ${PORT:-3000}
+      NEXT_TELEMETRY_DISABLED: ${NEXT_TELEMETRY_DISABLED:-1}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  research:
+    build:
+      context: .
+      dockerfile: infrastructure/research.Dockerfile
+    profiles:
+      - research
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
