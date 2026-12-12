@@ -2,6 +2,8 @@ name: CI
 
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 permissions:
@@ -68,3 +70,14 @@ jobs:
       - name: Build web application
         working-directory: apps/web
         run: pnpm build
+
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate Docker Compose configuration
+        run: docker compose --profile research config -q
+
+      - name: Build container images
+        run: docker compose --profile research build

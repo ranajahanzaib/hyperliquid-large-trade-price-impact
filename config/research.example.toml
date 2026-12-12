@@ -1,0 +1,17 @@
+# Example bounded research and selective ingestion configuration.
+# All datasets remain read-only; no automatic full-archive downloads are performed.
+
+[ingestion]
+profile = "sample"
+source_repo = "Hydromancer/hyperliquid-reservoir"
+datasets = ["fills_perp", "candles_1m", "orderbooks_perps"]
+default_venue = "hyperliquid"
+max_file_mb = 50
+
+[analysis]
+min_quote_notional = 100000
+overlap_policy = "all" # "all" or "isolated"
+contamination_minutes = 15
+horizons_minutes = [1, 5, 15, 30, 60]
+max_events = 100000
+duckdb_memory_limit = "2GB"
