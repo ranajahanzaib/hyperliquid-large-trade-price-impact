@@ -22,10 +22,10 @@ ENV NODE_ENV=production \
 RUN corepack enable
 
 WORKDIR /app/apps/web
+RUN mkdir -p public && chown node:node public
 COPY --from=builder --chown=node:node /app/apps/web/package.json ./package.json
 COPY --from=builder --chown=node:node /app/apps/web/node_modules ./node_modules
 COPY --from=builder --chown=node:node /app/apps/web/.next ./.next
-COPY --from=builder --chown=node:node /app/apps/web/public ./public
 
 USER node
 EXPOSE 3000
